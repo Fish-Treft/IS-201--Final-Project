@@ -1,0 +1,188 @@
+/* ==========================================================
+   style.css  –  Professional pages (index.html + resume.html)
+   ----------------------------------------------------------
+   EASY EDITS:
+   • Change the colors in :root to re-theme the whole site.
+   • Change --resume-font / --resume-size to match the font
+     on your PDF résumé (e.g. "Garamond", "Calibri", "Times New Roman").
+   ========================================================== */
+
+:root {
+  --brand-dark: #14213d;     /* navy  – navbar, headings   */
+  --brand-accent: #c9a227;   /* gold  – highlights, buttons */
+  --brand-light: #f5f6f8;    /* light gray – section backgrounds */
+  --text-main: #222831;
+  --text-muted: #5c6370;
+
+  /* EDIT to match your résumé PDF */
+  --resume-font: "Times New Roman", Times, "Liberation Serif", serif;   /* same font as the PDF résumé */
+  --resume-size: 10.5pt;                                               /* PDF body text is ~10.5pt */
+  --heading-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--heading-font);
+  color: var(--text-main);
+  padding-top: 56px; /* room for the fixed navbar */
+}
+
+/* ---------- Navbar ---------- */
+.navbar-brand { font-weight: 700; letter-spacing: .5px; }
+.bg-brand { background-color: var(--brand-dark) !important; }
+.navbar .nav-link.active { color: var(--brand-accent) !important; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--brand-dark) 0%, #24396b 100%);
+  color: #fff;
+  padding: 6rem 0 5rem;
+}
+.hero h1 { font-weight: 800; }
+.hero .lead { color: #d9dde6; }
+.hero .profile-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, .25);
+  background: #fff;
+}
+
+.btn-accent {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+.btn-accent:hover { background-color: #b08c1f; border-color: #b08c1f; color: #fff; }
+
+/* ---------- Sections ---------- */
+.section { padding: 5rem 0; }
+.section-alt { background-color: var(--brand-light); }
+.section-title {
+  font-weight: 700;
+  color: var(--brand-dark);
+  position: relative;
+  padding-bottom: .75rem;
+  margin-bottom: 2rem;
+}
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--brand-accent);
+  border-radius: 2px;
+}
+.text-center .section-title::after { left: 50%; transform: translateX(-50%); }
+
+.feature-card {
+  border: 0;
+  border-top: 4px solid var(--brand-accent);
+  box-shadow: 0 6px 18px rgba(20, 33, 61, .08);
+  transition: transform .2s ease;
+}
+.feature-card:hover { transform: translateY(-4px); }
+.feature-icon { font-size: 2.2rem; color: var(--brand-dark); }
+
+/* ---------- Social icons ---------- */
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 .35rem;
+  border-radius: 50%;
+  background: var(--brand-dark);
+  color: #fff;
+  font-size: 1.25rem;
+  text-decoration: none;
+  transition: background .2s;
+}
+.social-links a:hover { background: var(--brand-accent); color: var(--brand-dark); }
+
+footer { background: var(--brand-dark); color: #c8ccd6; }
+
+/* ==========================================================
+   RÉSUMÉ PAGE
+   ========================================================== */
+.resume-sheet {
+  font-family: var(--resume-font);
+  font-size: var(--resume-size);
+  background: #fff;
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 3rem 3.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+  border-radius: .5rem;
+}
+.resume-sheet h1 {
+  font-family: var(--resume-font);
+  font-weight: 700;
+  font-size: 16pt;                /* PDF name size */
+  color: var(--brand-dark);
+  margin-bottom: .15rem;
+}
+.resume-contact { color: var(--text-muted); font-size: .95em; }
+.resume-contact a { color: inherit; text-decoration: none; }
+
+.resume-section { margin-top: 1.8rem; }
+.resume-section h2 {
+  font-family: var(--resume-font);
+  font-size: 11pt;                /* PDF section-heading size */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--brand-dark);
+  border-bottom: 2px solid var(--brand-dark);
+  padding-bottom: .25rem;
+  margin-bottom: .9rem;
+}
+.resume-item { margin-bottom: 1.1rem; }
+.resume-item .item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.resume-item .item-sub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-style: italic;
+  color: var(--text-muted);
+}
+.resume-item ul { margin: .35rem 0 0; padding-left: 1.2rem; }
+.resume-item li { margin-bottom: .2rem; }
+
+.skill-badge {
+  display: inline-block;
+  background: var(--brand-light);
+  border: 1px solid #dfe3ea;
+  color: var(--brand-dark);
+  border-radius: 2rem;
+  padding: .25rem .8rem;
+  margin: 0 .35rem .45rem 0;
+  font-family: var(--heading-font);
+  font-size: .85em;
+}
+
+/* Résumé quick-jump menu */
+.resume-jump .nav-link { color: var(--brand-dark); font-weight: 600; }
+.resume-jump .nav-link:hover { color: var(--brand-accent); }
+
+/* Print the résumé cleanly (Ctrl/Cmd + P) */
+@media print {
+  body { padding-top: 0; }
+  .navbar, .resume-jump, footer, .no-print { display: none !important; }
+  .resume-sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+}
+
+@media (max-width: 576px) {
+  .resume-sheet { padding: 2rem 1.25rem; }
+}
