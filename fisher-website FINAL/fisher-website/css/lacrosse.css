@@ -1,0 +1,186 @@
+/* ==========================================================
+   lacrosse.css  –  Stylesheet for the "from scratch" page
+   ----------------------------------------------------------
+   Assignment checklist covered in this file:
+   ✔ 4+ style definitions (there are many below)
+   ✔ Styles that set font COLOR      (body, h1, .section-heading, .stat-box .number …)
+   ✔ Styles that set font FAMILY     (body, h1/h2, .section-heading, .callout)
+   ✔ 3+ divs used for positioning/styling blocks:
+        .page-wrapper, .hero-block, .content-card, .two-col, .stat-row/.stat-box, .callout
+   ✔ Custom background color/image   (body)
+   ========================================================== */
+
+/* ---------- Custom background (color + subtle turf stripes) ---------- */
+body {
+  background-color: #123d24;                      /* deep turf green */
+  background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 80px,
+      transparent 80px,
+      transparent 160px);
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;  /* font family */
+  color: #1f2a24;                                               /* font color  */
+  line-height: 1.65;
+  margin: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+/* ---------- Top navigation bar ---------- */
+.lax-nav {
+  background-color: #0b2615;
+  border-bottom: 3px solid #f4c430;
+}
+.lax-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.3rem;
+}
+.lax-nav a:hover { background-color: #f4c430; color: #0b2615; }
+
+/* ---------- DIV 1: centers all page content ---------- */
+.page-wrapper {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+/* ---------- DIV 2: the big banner at the top ---------- */
+.hero-block {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  color: #ffffff;
+}
+.hero-block h1 {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 3.4rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f4c430;                                   /* gold heading */
+  margin-bottom: 0.5rem;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.hero-block p { color: #e3efe7; font-size: 1.2rem; }
+
+/* ---------- DIV 3: white "card" blocks that hold each section ---------- */
+.content-card {
+  background-color: #fbfdfb;
+  border-radius: 14px;
+  padding: 2rem 2.25rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  scroll-margin-top: 80px;   /* so anchor jumps aren't hidden under the nav */
+}
+
+.section-heading {
+  font-family: Impact, "Arial Black", sans-serif;
+  color: #1e7b3a;                                   /* green headings */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-left: 6px solid #f4c430;
+  padding-left: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- DIV 4: side-by-side text + image ---------- */
+.two-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+.two-col > div { flex: 1 1 300px; }
+.two-col img { width: 100%; border-radius: 12px; }
+.two-col img.photo { max-height: 460px; object-fit: cover; object-position: center top; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); }
+.photo-caption { text-align: center; color: #3b4a40; font-style: italic; font-size: 0.9rem; margin-top: 0.5rem; }
+
+/* ---------- DIV 5: row of stat boxes ---------- */
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.stat-box {
+  flex: 1 1 150px;
+  background-color: #1e7b3a;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+.stat-box .number {
+  display: block;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 2.2rem;
+  color: #f4c430;
+}
+
+/* ---------- Nested list styling ---------- */
+ol.game-flow > li { font-weight: 700; color: #0b2615; margin-bottom: 0.6rem; }
+ol.game-flow ul { font-weight: 400; color: #3b4a40; margin-top: 0.3rem; }
+ol.game-flow ul li { list-style-type: square; }
+
+/* ---------- DIV 6: highlighted callout box ---------- */
+.callout {
+  background-color: #fff7d6;
+  border-left: 6px solid #f4c430;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  color: #5a4500;
+}
+
+/* ---------- Responsive video + Tableau embeds ---------- */
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  border-radius: 12px;
+  overflow: hidden;
+}
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.tableau-frame {
+  width: 100%;
+  height: 720px;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* ---------- App call-to-action ---------- */
+.app-cta {
+  display: inline-block;
+  background-color: #f4c430;
+  color: #0b2615;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.app-cta:hover { transform: scale(1.05); color: #0b2615; }
+
+.back-to-top { color: #1e7b3a; font-weight: 600; }
+
+footer.lax-footer {
+  text-align: center;
+  color: #b9d4c2;
+  padding: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .hero-block h1 { font-size: 2.3rem; }
+  .content-card { padding: 1.5rem 1.25rem; }
+  .tableau-frame { height: 560px; }
+}
