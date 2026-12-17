@@ -1,11 +1,3 @@
-/* ==========================================================
-   style.css  –  Professional pages (index.html + resume.html)
-   ----------------------------------------------------------
-   EASY EDITS:
-   • Change the colors in :root to re-theme the whole site.
-   • Change --resume-font / --resume-size to match the font
-     on your PDF résumé (e.g. "Garamond", "Calibri", "Times New Roman").
-   ========================================================== */
 
 :root {
   --brand-dark: #14213d;     /* navy  – navbar, headings   */
@@ -14,7 +6,6 @@
   --text-main: #222831;
   --text-muted: #5c6370;
 
-  /* EDIT to match your résumé PDF */
   --resume-font: "Times New Roman", Times, "Liberation Serif", serif;   /* same font as the PDF résumé */
   --resume-size: 10.5pt;                                               /* PDF body text is ~10.5pt */
   --heading-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
